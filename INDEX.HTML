@@ -1,0 +1,325 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gatimaan Self Drive | Premium Car Rental</title>
+<meta name="description" content="Book premium self-drive cars in Lucknow with Gatimaan Self Drive.">
+<style>
+:root{--bg:#160b10;--panel:#24131b;--wine:#641b36;--gold:#d9ad75;--text:#fff5f0;--muted:#c8b4bb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,sans-serif}
+header{padding:18px 7%;display:flex;justify-content:space-between;align-items:center;background:#10070b;position:sticky;top:0;z-index:10;border-bottom:1px solid #50303d}
+.logo{font-size:24px;font-weight:900;color:var(--gold);letter-spacing:1px}
+nav a{color:white;text-decoration:none;margin-left:20px;font-size:14px}
+.hero{padding:85px 7%;background:linear-gradient(90deg,rgba(20,5,12,.96),rgba(20,5,12,.45)),url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1800&q=85') center/cover;min-height:440px;display:flex;align-items:center}
+.hero-content{max-width:650px}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:10px 0;color:white}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:18px;color:#eee;line-height:1.7}
+.btn{display:inline-block;background:var(--gold);color:#1a0b11;padding:13px 23px;border:0;border-radius:5px;text-decoration:none;font-weight:bold;cursor:pointer}
+section{padding:55px 7%}
+.section-title{text-align:center;font-size:32px;color:var(--gold);margin:0 0 30px}
+.cars{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:22px}
+.car{background:var(--panel);border:1px solid #51303d;border-radius:12px;overflow:hidden}
+.car img{width:100%;height:190px;object-fit:cover;background:#301b25}
+.car-info{padding:18px}
+.car h3{margin:5px 0 10px;font-size:22px}
+.price{color:var(--gold);font-size:21px;font-weight:bold}
+.muted{color:var(--muted);line-height:1.6}
+.status{font-size:13px;color:#9ee5ae}
+.status.unavailable{color:#ff8f8f}
+.form-wrap{max-width:850px;margin:auto;background:var(--panel);padding:25px;border:1px solid #51303d;border-radius:12px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+input,select,textarea{width:100%;padding:13px;background:#160b10;color:white;border:1px solid #654353;border-radius:5px;margin-top:7px}
+label{font-size:14px;color:var(--gold)}
+.full{grid-column:1/-1}
+button:disabled{opacity:.5;cursor:not-allowed}
+.about{background:#201019;text-align:center}
+footer{padding:30px 7%;text-align:center;background:#0d0609;color:var(--muted);line-height:1.8}
+a{color:var(--gold)}
+@media(max-width:650px){nav{display:none}.hero{padding:65px 6%}.form-grid{grid-template-columns:1fr}.full{grid-column:auto}section{padding:40px 6%}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">GATIMAAN</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#cars">Our Cars</a>
+<a href="#booking">Book Now</a>
+<a href="#contact">Contact</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<div class="hero-content">
+<p style="color:var(--gold);font-weight:bold;letter-spacing:3px">PREMIUM SELF DRIVE CAR RENTAL</p>
+<h1>Drive Your Journey <span>Your Way.</span></h1>
+<p>Explore Lucknow and beyond with Gatimaan Self Drive. Choose your car, select your dates and enjoy the freedom of driving.</p>
+<a href="#cars" class="btn">Explore Cars</a>
+</div>
+</div>
+
+<section id="cars">
+<h2 class="section-title">Our Available Cars</h2>
+<div id="carList" class="cars">
+<p class="muted">Loading cars...</p>
+</div>
+</section>
+
+<section id="booking">
+<h2 class="section-title">Book Your Car</h2>
+<div class="form-wrap">
+<form id="bookingForm">
+<div class="form-grid">
+
+<div class="full">
+<label>Select Car</label>
+<select id="carSelect" required>
+<option value="">Loading cars...</option>
+</select>
+</div>
+
+<div>
+<label>Your Full Name</label>
+<input id="customerName" required placeholder="Enter your name">
+</div>
+
+<div>
+<label>Mobile Number</label>
+<input id="customerPhone" type="tel" pattern="[0-9]{10}" maxlength="10" required placeholder="10 digit mobile number">
+</div>
+
+<div>
+<label>Pickup Date</label>
+<input id="pickupDate" type="date" required>
+</div>
+
+<div>
+<label>Pickup Time</label>
+<input id="pickupTime" type="time" required>
+</div>
+
+<div>
+<label>Return Date</label>
+<input id="returnDate" type="date" required>
+</div>
+
+<div>
+<label>Return Time</label>
+<input id="returnTime" type="time" required>
+</div>
+
+<div class="full">
+<label>Pickup Location</label>
+<input id="pickupLocation" required placeholder="Enter pickup location">
+</div>
+
+<div class="full">
+<label>Additional Message (Optional)</label>
+<textarea id="message" rows="3" placeholder="Any special requirement?"></textarea>
+</div>
+
+<div class="full">
+<button class="btn" id="submitBtn" type="submit" style="width:100%">Submit Booking & WhatsApp</button>
+</div>
+
+</div>
+</form>
+<p class="muted" id="bookingMessage"></p>
+</div>
+</section>
+
+<section class="about">
+<h2 class="section-title">About Gatimaan Self Drive</h2>
+<p class="muted" style="max-width:750px;margin:auto">
+Gatimaan Self Drive offers convenient self-drive car rental services in Lucknow.
+Choose your preferred car and enjoy a comfortable and flexible travel experience.
+</p>
+<h3 style="color:var(--gold)">Founder: Siddharth Rai</h3>
+<p class="muted">Founder of Gatimaan Travel Agency</p>
+</section>
+
+<section id="contact" style="text-align:center">
+<h2 class="section-title">Contact Us</h2>
+<p>Call: <a href="tel:8528984007">8528984007</a></p>
+<p>Call: <a href="tel:9170187905">9170187905</a></p>
+<a class="btn" href="https://wa.me/918528984007" target="_blank">WhatsApp Enquiry</a>
+</section>
+
+<footer>
+<strong style="color:var(--gold)">GATIMAAN SELF DRIVE</strong><br>
+Premium Self Drive Car Rental | Lucknow<br>
+© 2026 Gatimaan Self Drive. All Rights Reserved.
+</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+<script>
+const firebaseConfig = {
+ apiKey: "AIzaSyBptPpFqQ7OQMuwPcqLAbGntfAfzVkX4Os",
+ authDomain: "gatiman--self-drive.firebaseapp.com",
+ databaseURL: "https://gatiman--self-drive-default-rtdb.asia-southeast1.firebasedatabase.app",
+ projectId: "gatiman--self-drive",
+ storageBucket: "gatiman--self-drive.firebasestorage.app",
+ messagingSenderId: "365981318149",
+ appId: "1:365981318149:web:3bc0b0dc64bcfef71f706c",
+ measurementId: "G-M3PLQBGZMX"
+};
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth();
+const db = firebase.database();
+
+let cars = [];
+
+const carList = document.getElementById("carList");
+const carSelect = document.getElementById("carSelect");
+const submitBtn = document.getElementById("submitBtn");
+
+function safe(value){
+ return String(value ?? "").replace(/[&<>"']/g, c => ({
+ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+ }[c]));
+}
+
+function renderCars(data){
+ cars = data;
+ carList.innerHTML = "";
+ carSelect.innerHTML = '<option value="">Choose your car</option>';
+
+ if(!cars.length){
+  carList.innerHTML = '<p class="muted">No cars available right now. Please contact us on WhatsApp.</p>';
+  return;
+ }
+
+ cars.forEach(car => {
+  const available = car.available !== false;
+  const option = document.createElement("option");
+  option.value = car.id;
+  option.textContent = car.name + " - ₹" + (car.price || 0) + "/day";
+  option.disabled = !available;
+  carSelect.appendChild(option);
+
+  const card = document.createElement("div");
+  card.className = "car";
+  card.innerHTML = `
+   <img src="${safe(car.image || 'https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80')}" alt="${safe(car.name)}" onerror="this.src='https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=80'">
+   <div class="car-info">
+    <h3>${safe(car.name)}</h3>
+    <p class="muted">${safe(car.description || "Comfortable self-drive car.")}</p>
+    <p class="price">₹${safe(car.price || 0)} <small>/ day</small></p>
+    <p class="${available?'status':'status unavailable'}">${available?'Available for booking':'Currently unavailable'}</p>
+    <button class="btn" ${available?'':'disabled'} onclick="selectCar('${safe(car.id)}')">Book This Car</button>
+   </div>`;
+  carList.appendChild(card);
+ });
+}
+
+function selectCar(id){
+ carSelect.value = id;
+ document.getElementById("booking").scrollIntoView({behavior:"smooth"});
+}
+
+db.ref("cars").on("value", snapshot => {
+ const data = snapshot.val() || {};
+ const list = Object.entries(data).map(([id,car]) => ({...car,id}));
+ renderCars(list);
+}, error => {
+ carList.innerHTML = '<p class="muted">Unable to load cars. Please try again later.</p>';
+});
+
+const today = new Date().toISOString().split("T")[0];
+document.getElementById("pickupDate").min = today;
+document.getElementById("returnDate").min = today;
+
+document.getElementById("pickupDate").addEventListener("change", function(){
+ document.getElementById("returnDate").min = this.value;
+});
+
+document.getElementById("bookingForm").addEventListener("submit", async function(e){
+ e.preventDefault();
+
+ const car = cars.find(c => c.id === carSelect.value);
+ if(!car || car.available === false){
+  alert("Please select an available car.");
+  return;
+ }
+
+ const name = document.getElementById("customerName").value.trim();
+ const phone = document.getElementById("customerPhone").value.trim();
+ const pickup = document.getElementById("pickupDate").value;
+ const pickupAt = document.getElementById("pickupTime").value;
+ const returnDate = document.getElementById("returnDate").value;
+ const returnAt = document.getElementById("returnTime").value;
+ const location = document.getElementById("pickupLocation").value.trim();
+ const message = document.getElementById("message").value.trim();
+
+ if(!/^[0-9]{10}$/.test(phone)){
+  alert("Please enter a valid 10 digit mobile number.");
+  return;
+ }
+
+ if(new Date(returnDate+"T"+returnAt) <= new Date(pickup+"T"+pickupAt)){
+  alert("Return date and time must be after pickup date and time.");
+  return;
+ }
+
+ submitBtn.disabled = true;
+ submitBtn.textContent = "Submitting...";
+
+ try{
+  if(!auth.currentUser){
+   await auth.signInAnonymously();
+  }
+
+  const booking = {
+   name, phone,
+   carId:car.id,
+   carName:car.name,
+   price:car.price || 0,
+   pickup,
+   pickupAt,
+   returnDate,
+   returnAt,
+   pickupLocation:location,
+   message,
+   status:"Pending",
+   createdAt:Date.now()
+  };
+
+  await db.ref("bookings").push(booking);
+
+  const whatsappText =
+   "NEW CAR BOOKING - GATIMAAN SELF DRIVE\n\n"+
+   "Name: "+name+"\n"+
+   "Phone: "+phone+"\n"+
+   "Car: "+car.name+"\n"+
+   "Price per day: Rs. "+(car.price || 0)+"\n"+
+   "Pickup: "+pickup+" "+pickupAt+"\n"+
+   "Return: "+returnDate+" "+returnAt+"\n"+
+   "Pickup Location: "+location+"\n"+
+   "Message: "+message;
+
+  document.getElementById("bookingMessage").textContent =
+   "Booking request saved successfully. WhatsApp is opening.";
+
+  window.open("https://wa.me/918528984007?text="+encodeURIComponent(whatsappText),"_blank");
+  this.reset();
+
+ }catch(error){
+  console.error(error);
+  alert("Booking could not be saved. Please try WhatsApp or call us.");
+ }finally{
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Submit Booking & WhatsApp";
+ }
+});
+</script>
+</body>
+</html>
